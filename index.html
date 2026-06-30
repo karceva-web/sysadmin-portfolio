@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Ширай Максим — портфолио системного администратора</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="Портфолио младшего системного администратора: опыт сопровождения 80+ рабочих станций, Windows 7/10/11, антивирусы, техподдержка 1–2 линии, стек технологий и фокус развития.">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #020617;
+      --card-bg: #0b1220;
+      --border: #1f2937;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-strong: #0ea5e9;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --text-soft: #6b7280;
+      --shadow-soft: 0 24px 60px rgba(15, 23, 42, 0.7);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      background:
+        radial-gradient(circle at top left, #1e293b 0, #020617 55%, #000000 100%);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    a { color: var(--accent-strong); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      padding: 32px 20px 40px;
+    }
+
+    /* Навигация */
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .logo-text {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(15, 23, 42, 0.8);
+      border-color: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+.nav-button {
+  background: transparent;            /* было: var(--accent-strong) */
+  color: var(--accent-strong);        /* текст пусть будет акцентным */
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  border: 1px solid var(--accent-strong);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0); /* убираем сильную тень */
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease,
+              border-color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-button:hover {
+  background: rgba(15, 23, 42, 0.9);  /* лёгкий тёмный фон при наведении */
+  color: var(--accent);               /* чуть ярче текст */
+  border-color: var(--accent);        /* подсветка рамки */
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+    @media (max-width: 720px) {
+      .top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+
+    /* HERO */
+    header.hero {
+      padding: 20px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 32px;
+      letter-spacing: 0.02em;
+    }
+
+    .role-label {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-strong);
+    }
+
+    .location {
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    .hero-meta-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-top: 6px;
+    }
+
+    .hero-meta-inline span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-text {
+      max-width: 720px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .hero-highlight {
+      font-size: 15px;
+      color: var(--text-main);
+      margin-top: 4px;
+    }
+
+    .hero-highlight span {
+      color: var(--accent-strong);
+      font-weight: 500;
+    }
+
+    .hero-metric {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--accent-strong);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip {
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.85);
+      color: var(--text-muted);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .chip--accent {
+      border-color: var(--accent-soft);
+      background: rgba(8, 47, 73, 0.9);
+      color: var(--accent-strong);
+    }
+
+    .chip:hover {
+      background: rgba(15, 23, 42, 1);
+      border-color: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 12px;
+    }
+
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      color: var(--text-soft);
+      background: transparent;
+    }
+
+    .pill strong { color: var(--text-main); }
+
+    .contact-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      margin-top: 12px;
+      color: var(--text-muted);
+      align-items: center;
+    }
+
+    .contact-inline span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-strong);
+      color: #0f172a;
+      border: 1px solid var(--accent);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.4);
+      text-decoration: none;
+      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-link-button:hover {
+      background: #38bdf8;
+      box-shadow: 0 16px 40px rgba(56, 189, 248, 0.55);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    /* Секции */
+    .section {
+      margin-top: 28px;
+      padding: 20px 18px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(31, 41, 55, 0.9);
+      background: radial-gradient(circle at top left,
+        rgba(8, 47, 73, 0.45),
+        rgba(15, 23, 42, 0.95));
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-soft);
+    }
+
+    .section-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .section-body {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .summary-block {
+      border-left: 3px solid var(--accent-strong);
+      padding-left: 10px;
+      margin: 4px 0 10px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .summary-block span {
+      color: var(--accent-strong);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .card-mini-title {
+      font-size: 13px;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .card-mini-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    ul.list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      font-size: 13px;
+    }
+
+    ul.list li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 6px;
+    }
+
+    ul.list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-strong);
+    }
+
+    .project-header {
+      font-size: 13px;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .project-meta {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      font-size: 11px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="container">
+
+    <!-- Навигация -->
+    <nav class="top-nav">
+      <div class="logo-text">PORTFOLIO</div>
+      <div class="nav-links">
+        <a href="#about">Обо мне</a>
+        <a href="#stack">Стек</a>
+        <a href="#experience">Опыт</a>
+        <a href="#focus">Фокус развития</a>
+        <a href="https://example.com/hh" class="nav-button" target="_blank">Профиль hh.ru</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="about">
+      <div class="name-row">
+        <h1>Ширай Максим</h1>
+        <span class="role-label">Младший системный администратор</span>
+      </div>
+      <p class="location">Москва · гражданство РФ · 23 года (2002 г.р.)</p>
+
+      <div class="hero-meta-inline">
+        <span>Целевая роль: младший системный администратор (Windows‑инфраструктура)</span>
+        <span>Опыт: 10 месяцев, ~80 рабочих станций, лабораторный центр</span>
+      </div>
+
+      <p class="hero-text">
+        Младший системный администратор с практическим опытом сопровождения лабораторного
+        и административного центра на ~80 пользователей: рабочие станции, локальная сеть,
+        офисная техника, почтовые сервисы и электронная подпись. Работаю с Windows‑окружением
+        (7/10/11), антивирусами (Defender, Kaspersky) и 1–2 линиями поддержки, помогая
+        сотрудникам быстро возвращаться к работе после инцидентов.
+      </p>
+      <p class="hero-highlight">
+        Сфокусирован на <span>стабильной работе Windows‑окружения</span>, аккуратном обслуживании
+        оборудования и профилактике повторяющихся сбоев через стандартизацию настроек и обновления.
+      </p>
+      <p class="hero-metric">
+        Привык закрывать большинство типовых обращений 1‑й линии в день поступления и заранее
+        работать с причинами повторяющихся ошибок.
+      </p>
+
+      <div class="chip-row">
+        <span class="chip chip--accent">Windows 7/10/11</span>
+        <span class="chip">Антивирусы: Defender, Kaspersky</span>
+        <span class="chip">Техподдержка 1–2 линия</span>
+        <span class="chip">80+ рабочих станций</span>
+        <span class="chip">Почтовые сервисы</span>
+        <span class="chip">ЭЦП и сертификаты</span>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill"><strong>Формат работы</strong> · офис / гибрид / удалённо</span>
+        <span class="pill"><strong>Время в пути</strong> · до 1 часа</span>
+        <span class="pill"><strong>Переезд / командировки</strong> · не рассматриваю</span>
+      </div>
+
+      <div class="contact-inline">
+        <span>📞 <a href="tel:+79266911609">+7 (926) 691‑16‑09</a></span>
+        <span>✉️ <a href="mailto:maxim.shira@gmail.com">maxim.shira@gmail.com</a></span>
+        <span>💼 <a href="https://example.com/hh" target="_blank" class="nav-link-button">Основное резюме на hh.ru</a></span>
+      </div>
+    </header>
+
+    <!-- Стек -->
+    <section class="section" id="stack">
+      <div class="section-header">
+        <div class="section-title">Технологии и инструменты</div>
+        <div class="section-sub">ОС, сети, безопасность, сервисы</div>
+      </div>
+      <div class="section-body">
+        <div class="two-col">
+          <div>
+            <div class="card-mini-title">ОС и окружение</div>
+            <p class="card-mini-text">
+              Windows 7/10/11 (установка, настройка, обновления, параметры безопасности),
+              пользовательские профили и права доступа, базовая работа с службами и журналами.
+            </p>
+          </div>
+          <div>
+            <div class="card-mini-title">Сети и инфраструктура</div>
+            <p class="card-mini-text">
+              Локальные сети: TCP/IP, базовый DHCP/DNS на уровне рабочих станций, настройка
+              сетевых параметров на клиентах, работа с простыми SOHO‑роутерами, прокладка
+              и обжим кабелей (RG‑45).
+            </p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div>
+            <div class="card-mini-title">Безопасность</div>
+            <p class="card-mini-text">
+              Антивирусная защита (Windows Defender, Kaspersky), управление обновлениями,
+              базовые политики безопасности для рабочих станций, работа с электронной
+              цифровой подписью (ЭЦП) и сертификатами.
+            </p>
+          </div>
+          <div>
+            <div class="card-mini-title">Поддержка и сервисы</div>
+            <p class="card-mini-text">
+              Техническая поддержка пользователей (1–2 линия), диагностика и решение
+              инцидентов с ПО и оборудованием, почтовые серверы и клиенты, удалённый доступ
+              (RDP, TeamViewer / AnyDesk), оформление простой документации (README, чек‑листы).
+            </p>
+          </div>
+        </div>
+
+        <ul class="list">
+          <li>Настройка и обслуживание ПК: установка и обновление ПО, базовый ремонт рабочих станций и офисной техники.</li>
+          <li>Администрирование Windows 7/10/11: конфигурация, обновления, параметры безопасности и политики.</li>
+          <li>Антивирусная защита: настройка Defender и Kaspersky, мониторинг состояния и разбор инцидентов.</li>
+          <li>Почтовые сервисы: базовое администрирование, помощь пользователям с настройкой почтовых клиентов.</li>
+          <li>Работа с ЭЦП: настройка сертификатов, сопровождение пользователей, решение типовых ошибок.</li>
+          <li>Прокладка и обжим сетевых кабелей, наведение порядка в кабельной инфраструктуре.</li>
+          <li>Базовая автоматизация и документация — использование скриптов и простых инструкций для типовых задач.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Опыт -->
+    <section class="section" id="experience">
+      <div class="section-header">
+        <div class="section-title">Практический опыт</div>
+        <div class="section-sub">Реальная работа с пользователями и инфраструктурой</div>
+      </div>
+      <div class="section-body">
+        <div class="summary-block">
+          За 10 месяцев работы в лабораторном центре ФБУН МНИИЭМ им. Г.Н. Габричевского
+          сопровождал парк из ~80 рабочих станций, локальную сеть и офисную технику, работая
+          с пользователями лабораторных и административных подразделений. <span>Отвечал за доступность рабочих мест и стабильность ежедневной работы</span>.
+        </div>
+
+        <div class="card-mini-title">
+          ФБУН МНИИЭМ им. Г.Н. Габричевского Роспотребнадзора · системный администратор
+        </div>
+        <div class="project-meta">Москва · июль 2025 — апрель 2026 (10 месяцев)</div>
+
+        <ul class="list">
+          <li>Сопровождал и настраивал ~80 рабочих станций и локальную сеть для ~80 активных пользователей.</li>
+          <li>Устанавливал, настраивал и обновлял Windows 7/10/11, приводя рабочие места к единому стандарту.</li>
+          <li>Настраивал и поддерживал антивирусную защиту (Defender, Kaspersky), разбирал инциденты безопасности.</li>
+          <li>Обслуживал принтеры, сканеры, мониторы и периферию, снижая простои из‑за проблем с печатью и сканированием.</li>
+          <li>Оказывал техническую поддержку пользователям (1–2 линия): инциденты с ПО/оборудованием, консультации по сервисам и ЭЦП.</li>
+          <li>Мониторил доступность и базовую производительность инфраструктуры, проводил профилактические работы.</li>
+          <li>Настраивал почтовые сервисы и обеспечивал стабильный доступ к корпоративной почте.</li>
+          <li>Работал с электронной цифровой подписью: сертификаты, устранение ошибок при подписании и отправке документов.</li>
+          <li>Прокладывал и обжимал сетевые кабели, улучшая качество физической сети.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Фокус развития -->
+    <section class="section" id="focus">
+      <div class="section-header">
+        <div class="section-title">Фокус развития</div>
+        <div class="section-sub">Следующие шаги</div>
+      </div>
+      <div class="section-body">
+        <p>
+          В ближайшие 1–2 года хочу укрепить навыки администрирования Windows‑инфраструктуры
+          и техподдержки, собрать понятный набор учебных проектов по сетям, безопасности
+          и автоматизации, освоить базовые инструменты мониторинга и резервного копирования,
+          постепенно двигаясь в сторону ИТ‑безопасности и более сложных инфраструктурных задач.
+        </p>
+        <p>
+          Если вы смотрите эту страницу как работодатель или тимлид — буду рад обратной связи,
+          какие проекты и кейсы вы хотели бы видеть у младшего системного администратора.
+        </p>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Портфолио системного администратора · Ширай Максим · актуально на 2026 год · размещено на GitHub Pages.
+    </div>
+  </div>
+</div>
+</body>
+</html>
